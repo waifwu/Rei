@@ -337,7 +337,7 @@ OURS = {
     'front.mac.about': 'Appleシリコン搭載のMac、macOS 13以降、約500MB。アプリを「アプリケーション」に入れて下さい。Appleの署名がないので、初回は一度開こうとして警告を閉じ、「システム設定」の「プライバシーとセキュリティ」で「このまま開く」を選んで下さい。',
     'front.android': 'Android',
     'front.android.about': 'Android 8以降、約400MB。ダウンロードしたファイルを開くとインストールできます。',
-    'front.games.text': 'ブラウザで遊べるエヴァンゲリオンのゲームは、あと四つあります。それぞれ別のサイトで、セーブデータも別です。どれにもWindows、Mac、Android用のアプリがあります。',
+    'front.games.text': 'ブラウザで遊べるエヴァンゲリオンのゲームは、あと五つあります。それぞれ別のサイトで、セーブデータも別です。どれにもWindows、Mac、Android用のアプリがあります。',
     'front.steel': '鋼鉄のガールフレンド',
     'front.steel.about': '1997年のアドベンチャーゲームを、2006年の「特別編」で。英語、ロシア語、スペイン語、ポルトガル語、日本語で遊べます。',
     'front.steel2': '鋼鉄のガールフレンド2nd',
@@ -346,6 +346,8 @@ OURS = {
     'front.secret.about': '2006年のPS2用アドベンチャーゲーム。英語、スペイン語、日本語で遊べます。',
     'front.eva2': '新世紀エヴァンゲリオン2',
     'front.eva2.about': 'PSP版とPS2版を一つにまとめたシミュレーションゲーム。英語、日本語で遊べます。',
+    'front.detective': '名探偵エヴァンゲリオン',
+    'front.detective.about': '2007年のPS2用推理アドベンチャーゲーム。英語、スペイン語、日本語で遊べます。',
     'front.unofficial': '非公式のファン制作です。「新世紀エヴァンゲリオン」と元のゲームの権利は、それぞれの権利者にあります。',
     'album.replay': 'この場面を見る',
     # The Album menu. Its names are in English like those of the title.
