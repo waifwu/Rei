@@ -1,7 +1,7 @@
 // Opens the built game in a real browser, goes through all its menus by their buttons, and reports errors of the page,
 // texts that do not fit, and buttons that lie over each other or do not light up. A picture of each screen goes to work/screens/.
 //   node tools/check_page.mjs [chrome|webkit] [phone] [language, such as ja] [WIDTHxHEIGHT] [names…]
-// With "phone" all of it is on a touch screen, where some buttons are larger. The walks touch and upright always are.
+// With "phone" all of it is on a touch screen, where some buttons are larger. The walks touch, upright and wish always are.
 // It needs Playwright (npx playwright-core once is enough) and the game served at http://localhost:8123 or $GAME.
 
 import { mkdirSync } from 'node:fs';
@@ -224,6 +224,26 @@ const CHECKS = {
     await shot('town_market', 600);
     await run(async () => { await check.push('place8'); for (let i = 0; i < 30 && check.kind() !== 'items'; i++) { await check.on(); if (check.kind() !== 'items') await check.push(check.ids()[0]); } });
     await shot('shop_8', 500);
+  },
+  /** Check the drawn frames too. The item in the shop window has no button for boxes() to measure. */
+  async wish({ run, shot, page }) {
+    await run(() => check.on());
+    await page.waitForFunction(() => check.engine.data.scripts.rei && check.engine.texts.ready());
+    await run(async () => {
+      const { engine, stage } = await import('/js/main.js');
+      engine.replay(engine.newState('rei'), 'e076');
+      if (await check.on() !== 'choice' || engine.view.item === null) throw new Error('no choice at the shop window');
+      const frames = [];
+      const { panel } = stage.pen;
+      stage.pen.panel = function (name, x, y, w, h, ...more) {
+        if (name === 'pc_frmslct') frames.push({ y, bottom: y + h });
+        panel.call(this, name, x, y, w, h, ...more);
+      };
+      try { check.redraw(); } finally { stage.pen.panel = panel; }
+      const [item, choices] = frames;
+      if (!item || !choices || choices.bottom > item.y || item.bottom > 411) throw new Error('the item does not fit between the choices and the text');
+    });
+    await shot('shop_window');
   },
   async talk({ run, shot, page }) {
     await run(async (all) => {
@@ -911,7 +931,7 @@ Object.assign(CHECKS, {
 });
 
 /** These walks have a phone of their own, whatever size is asked for. */
-const PHONES = { touch: [844, 390], upright: [390, 844] };
+const PHONES = { touch: [844, 390], upright: [390, 844], wish: [844, 390] };
 
 /** A finger on the game. Places are those of the stage, 800x600, also when the game is turned; the black beside it is outside of that. */
 async function finger({ page, run }) {
@@ -1098,6 +1118,18 @@ async function worker() {
     try {
       await page.goto(address);
       await page.waitForSelector('#begin', { state: 'visible' });
+      if (name === 'upright') {
+        for (const narrow of [320, 375, w]) {
+          await page.setViewportSize({ width: narrow, height: h });
+          const [frame, overflow] = await run(() => {
+            const versions = document.querySelector('.versions');
+            const root = document.documentElement;
+            return [versions.scrollWidth - versions.clientWidth, root.scrollWidth - root.clientWidth];
+          });
+          if (frame > 1) problems.push(`versions at ${narrow}px extend ${frame}px outside the frame`);
+          if (overflow > 1) problems.push(`front page at ${narrow}px is ${overflow}px too wide`);
+        }
+      }
       if (name === names[0]) await page.screenshot({ path: new URL('start.png', folder).pathname.replaceAll('%20', ' ') });
       await (phone ? page.tap('#begin') : page.click('#begin'));
       await run(helpers);

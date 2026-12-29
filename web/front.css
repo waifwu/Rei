@@ -159,6 +159,7 @@ body:has(> #offline:not([hidden])) .play { display: none; }
   --edge: 12px;
   --pad: 1rem;
   container-type: inline-size;
+  overflow-wrap: anywhere; /* a long Japanese phrase must not widen a grid or table */
   width: 100%;
   max-width: 72rem;
   margin-inline: auto;
@@ -193,6 +194,11 @@ body:has(> #offline:not([hidden])) .play { display: none; }
 .version :is(img, p, ul) { grid-column: 1 / -1; }
 .version img { width: 100%; }
 .version .year { grid-column: auto; }
+/* Leave a whole line for the version name when the year would crowd it. */
+@container (max-width: 21rem) {
+  .version { grid-template-columns: minmax(0, 1fr); }
+  .version .year { justify-self: start; }
+}
 .year { display: flex; padding: 3px 8px 3px 6px; border: 2px solid var(--steel); border-radius: 6px; }
 .year i { width: 29px; height: 44px; background: var(--digits) calc(var(--n) * -29px) 0 no-repeat; }
 .panel li { position: relative; padding: 0.375rem 0; border-top: 1px solid #26344f; }

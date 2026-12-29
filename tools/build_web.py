@@ -3,11 +3,13 @@
 index.html names pictures of the game as picture:NAME. Their files are called after their content, so the names are put in
 here: src="picture:NAME" and url(picture:NAME) get the file. data-src="picture:NAME" also gets one attribute for each
 language that has a picture of its own, such as data-src-en, and js/i18n.js picks.
+
+--for-screenshots builds the assets and page without the pictures that require a running game.
 """
+import argparse
 import json
 import re
 import shutil
-import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -26,12 +28,14 @@ def sync(source, target, pattern):
     return len(files)
 
 
-def with_pictures(html, manifest):
+def with_pictures(html, manifest, *, for_screenshots=False):
     def file(match):
         return manifest[match[1]]['src']
 
     def files(match):
         name = match[1]
+        if for_screenshots and name.startswith('front_'):
+            return ''
         own = {asset[len(name) + 1:]: entry['src'] for asset, entry in manifest.items() if asset.startswith(f'{name}.')}
         return ' '.join([f'data-src="{manifest[name]["src"]}"', *(f'data-src-{language}="{src}"' for language, src in own.items())])
 
@@ -39,13 +43,23 @@ def with_pictures(html, manifest):
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--for-screenshots', action='store_true', help='build a playable first pass before running front_pictures.py')
+    options = parser.parse_args()
+    if options.for_screenshots:
+        import build_assets
+        build_assets.main(for_screenshots=True)
     assert (DIST / 'assets/manifest.json').exists(), 'run build_assets.py first'
     manifest = json.loads((DIST / 'assets/manifest.json').read_text())
+    try:
+        html = with_pictures((ROOT / 'web/index.html').read_text(), manifest, for_screenshots=options.for_screenshots)
+    except KeyError as missing:
+        raise SystemExit(f'Missing picture {missing}. Run tools/build_assets.py after preparing the pictures in README.md.') from None
     count = sync(ROOT / 'web', DIST, '*') + sync(ROOT / 'web/js', DIST / 'js', '*.js')
     count += sync(ROOT / 'data', DIST / 'data', '*.json') + sync(ROOT / 'data/lang', DIST / 'data/lang', '*.json')
-    (DIST / 'index.html').write_text(with_pictures((ROOT / 'web/index.html').read_text(), manifest))
+    (DIST / 'index.html').write_text(html)
     print(f'{count} files copied to dist/')
 
 
 if __name__ == '__main__':
-    sys.exit(main())
+    main()

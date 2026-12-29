@@ -5,6 +5,7 @@ import { Canvas } from './canvas.js';
 import { animationFrame, Pen, reduceMotion, STAGE, SX, SY } from './pen.js';
 import { CUT_IN } from './engine.js';
 import { drawRoom, SCREENS } from './screens.js';
+import { coarse } from './touch.js';
 
 /** The frames every scene needs. */
 export const BASE = ['ui_window', 'ui_window_battle', 'pc_frmmes1v', 'pc_frmmes1w', 'pc_frmmes2v', 'pc_frmmes2w', 'ui_face', 'ui_face_battle',
@@ -255,7 +256,8 @@ export class Stage {
 
   /** The card of something she wishes for. */
   #item(item) {
-    const [x, y, w, h] = [270, 150, 260, 190];
+    // The two taller touch choices end at 203. Keep the card still between them and the text window at 411.
+    const [x, y, w, h] = [270, coarse.matches ? 210 : 150, 260, 190];
     this.pen.panel('pc_frmslct', x, y, w, h, [143, 16, 81], [16, 16, 9]);
     const [sheet, index] = this.game.data.items[item].icon;
     this.pen.sprite(sheet, index, x + w / 2, y + 75, { kx: 1.5, ky: 1.5 });

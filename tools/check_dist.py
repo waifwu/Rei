@@ -48,6 +48,8 @@ def main():
     # The page and its modules: every address in them leads somewhere, and every file is reached.
     asked = set(PAGE)
     html = files['index.html'].read_text()
+    if any('src="' not in tag for tag in re.findall(r'<img\b[^>]*>', html)):
+        problems.append('The front page has images without a source. Finish the screenshot steps and final build in README.md.')
     asked |= {address for pair in re.findall(r'(?:src|src-\w+|href)="([^"#:]+)"|url\(([^)]+)\)', html) for address in pair if address}
     for name in [name for name in files if name.startswith('js/')]:
         code = files[name].read_text()

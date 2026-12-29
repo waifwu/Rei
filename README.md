@@ -66,15 +66,53 @@ Saved games stay in the browser or the app you play in. To move them, export the
 
 ## Build it
 
-You need the original games for PC, PlayStation 2, Nintendo DS and Dreamcast, Python 3 with Pillow, NumPy and OpenCV, FFmpeg, and Node.js.
+Run the commands from the repository root. The build uses Python 3 with Pillow, NumPy and OpenCV, FFmpeg, `vgmstream-cli`, Node.js and Chrome. The English lettering uses the macOS fonts listed in [lettering.py](tools/lettering.py).
 
-1. Put the originals in `sources/`: the PC version's installer `arik.exe`, the PlayStation 2 disc and the Nintendo DS cartridge.
-2. Convert their pictures, sound and movies with `tools/extract_ps2.py`, `tools/extract_pc.py`, `tools/extract_nds.py` and `tools/extract_dc.py`. The comment at the top of each tool says what it expects and what has to run before it.
-3. Build the site into `dist/` and serve it:
+**Updating an existing three-version build?** Run the Dreamcast extraction command below, then `python3 tools/film_stills.py` and the [final build](#final-build). The asset builder adds the opening picture to your existing screenshots.
+
+### First build
+
+| Original | Where the tools read it |
+|---|---|
+| PlayStation 2 disc image | `work/ps2/game.iso` |
+| Nintendo DS cartridge image | `work/nds/game.nds` |
+| PC installer | Unpack `arik.exe` into `work/arik/` with 7-Zip. Decode the four picture archives as described in [extract_pc.py](tools/extract_pc.py) using [lb5_decode.c](notes/lb5_decode.c). |
+| Dreamcast disc | Pass the raw third track (2,352 bytes per sector) to `extract_dc.py`. Substitute your file's path for `sources/Track 3.bin`. |
+
+The first Dreamcast extraction saves `AYANAMI.SFD` and `EVA01.SFD` in `work/dc/`. Once both are there, you can omit the track argument. Generate the film thumbnails after extracting all four versions.
+
+```sh
+python3 tools/extract_ps2.py
+python3 tools/extract_pc.py
+python3 tools/extract_nds.py
+python3 tools/extract_dc.py "sources/Track 3.bin"
+python3 tools/clean_plates.py
+python3 tools/film_stills.py
+python3 tools/english_art.py
+```
+
+The front page needs screenshots from a running game. Build a temporary version in `dist/` without those pictures and leave the server running. The final build replaces it after you capture the screenshots.
+
+```sh
+python3 tools/build_web.py --for-screenshots
+python3 -m http.server 8123 --bind 127.0.0.1 --directory dist
+```
+
+In a second terminal, capture the screens in both languages. `front_pictures.py` combines them with a frame from the Dreamcast opening. Stop the first server with Ctrl+C when this finishes.
+
+```sh
+npx -y playwright-core --version
+GAME=http://127.0.0.1:8123/ node tools/check_page.mjs chrome ja 800x600 room asuka quiz
+GAME=http://127.0.0.1:8123/ node tools/check_page.mjs chrome en 800x600 room asuka quiz
+python3 tools/front_pictures.py
+```
+
+### Final build
 
 ```sh
 python3 tools/build_assets.py
 python3 tools/build_web.py
+python3 tools/check_dist.py
 python3 -m http.server 8123 --directory dist
 ```
 

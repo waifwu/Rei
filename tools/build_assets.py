@@ -11,19 +11,45 @@ import shutil
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-from media import CACHE, SETS
+import film_stills
+import front_pictures
+from media import CACHE, SETS, Set
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / 'dist/assets'
-BASE = ['ps2_images', 'ps2_sound', 'ps2_movies', 'pc_images', 'pc_sound', 'ds_images', 'ds_battle', 'ds_sound', 'ds_movie', 'dc_movies', 'clean_plates', 'english_art', 'film_stills', 'front_pictures']
+# The game and english_art.py can run before the screenshots for the front page exist.
+BASE = ['ps2_images', 'ps2_sound', 'ps2_movies', 'pc_images', 'pc_sound', 'ds_images', 'ds_battle', 'ds_sound', 'ds_movie', 'dc_movies', 'clean_plates', 'english_art', 'film_stills']
 REPLACE = ['pc_better', 'pc_icons']  # their ids already exist in BASE
 MOST_FILES, LARGEST = 18_000, 18 * 2 ** 20  # Cloudflare Pages stops at 20,000 files and 25 MiB
 
 
-def merged():
+def load_set(name):
+    """Fill in the new film pictures when upgrading a build from before the Dreamcast update."""
+    path = SETS / f'{name}.json'
+    if name == 'dc_movies' and not path.is_file():
+        raise SystemExit('Run tools/extract_dc.py with the Dreamcast third track first.')
+    if name == 'front_pictures' and not path.is_file():
+        raise SystemExit('Run python3 tools/build_web.py --for-screenshots and follow the screenshot steps in README.md.')
+    entries = {} if name == 'film_stills' and not path.is_file() else json.loads(path.read_text())
+    if name == 'film_stills' and any(f'still_{film}' not in entries for film in film_stills.STILLS):
+        film_stills.main()
+        return json.loads(path.read_text())
+    if name == 'front_pictures' and 'front_opening' not in entries:
+        pictures = Set(name)
+        pictures.entries.update(entries)
+        front_pictures.add_opening(pictures)
+        pictures.save()
+        return pictures.entries
+    return entries
+
+
+def merged(*, for_screenshots=False):
     found = {}
-    for name in BASE + REPLACE:
-        for asset, entry in json.loads((SETS / f'{name}.json').read_text()).items():
+    sets = BASE + REPLACE
+    if not for_screenshots:
+        sets.append('front_pictures')
+    for name in sets:
+        for asset, entry in load_set(name).items():
             assert (asset in found) == (name in REPLACE), f'{asset} from {name}: ' + ('no such id' if name in REPLACE else 'id already taken')
             assert asset == asset.lower(), f'{asset}: ids are lower case'
             if name in REPLACE:  # the picture changes, but not how the game animates it
@@ -46,8 +72,8 @@ def publish(item):
     return asset, path, len(data), {k: v for k, v in entry.items() if k not in ('file', 'ext', 'folder')}
 
 
-def main():
-    entries = merged()
+def main(*, for_screenshots=False):
+    entries = merged(for_screenshots=for_screenshots)
     for folder in {e['folder'] for e in entries.values()}:
         (OUT / folder).mkdir(parents=True, exist_ok=True)
     with ThreadPoolExecutor(6) as pool:

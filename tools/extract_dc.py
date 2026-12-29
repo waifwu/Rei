@@ -42,6 +42,8 @@ def take_out(track):
 def main():
     if sys.argv[1:]:
         take_out(Path(sys.argv[1]))
+    elif not all((FOLDER / name).is_file() for name in FILMS.values()):
+        sys.exit('The Dreamcast films are missing. Run python3 tools/extract_dc.py "sources/Track 3.bin" with the raw third track.')
     made = Set('dc_movies')
     for asset, name in FILMS.items():
         video, sound = movie((FOLDER / name).read_bytes(), '.sfd', 44100, 2)

@@ -18,14 +18,19 @@ LANGUAGES = {'ja': '', 'en': '.en'}  # a picture without an ending is the origin
 OPENING = 51.5  # the second of the film
 
 
+def add_opening(pictures):
+    """The opening comes from the disc, so an older set of screenshots can be kept."""
+    film = json.loads((SETS / 'dc_movies.json').read_text())['dc_op']['file']
+    frame = ffmpeg('-ss', OPENING, '-i', CACHE / film, '-frames:v', 1, '-f', 'image2pipe', '-c:v', 'png', '-')
+    pictures.picture('front_opening', Image.open(io.BytesIO(frame)).convert('RGB').resize((800, 600), Image.LANCZOS))
+
+
 def main():
     pictures = Set('front_pictures')
     for language, ending in LANGUAGES.items():
         for name, screen in SCREENS.items():
             pictures.picture(name + ending, Image.open(ROOT / f'work/screens/chrome-{language}-800x600/{screen}.png').convert('RGB'))
-    film = json.loads((SETS / 'dc_movies.json').read_text())['dc_op']['file']
-    frame = ffmpeg('-ss', OPENING, '-i', CACHE / film, '-frames:v', 1, '-f', 'image2pipe', '-c:v', 'png', '-')
-    pictures.picture('front_opening', Image.open(io.BytesIO(frame)).convert('RGB').resize((800, 600), Image.LANCZOS))
+    add_opening(pictures)
     pictures.save()
 
 
