@@ -1,4 +1,4 @@
-"""Merge the PC, PS2 and DS sets in work/assets into dist/assets and write its manifest.
+"""Merge the PC, PS2, DS and Dreamcast sets in work/assets into dist/assets and write its manifest.
 
 Where the PC and PS2 have the same picture, the sharper one (`pc_better`) is used.
 Files are named after their content, so browsers can keep them for good. They are hard links
@@ -15,7 +15,7 @@ from media import CACHE, SETS
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / 'dist/assets'
-BASE = ['ps2_images', 'ps2_sound', 'ps2_movies', 'pc_images', 'pc_sound', 'ds_images', 'ds_battle', 'ds_sound', 'ds_movie', 'clean_plates', 'english_art', 'film_stills', 'front_pictures']
+BASE = ['ps2_images', 'ps2_sound', 'ps2_movies', 'pc_images', 'pc_sound', 'ds_images', 'ds_battle', 'ds_sound', 'ds_movie', 'dc_movies', 'clean_plates', 'english_art', 'film_stills', 'front_pictures']
 REPLACE = ['pc_better', 'pc_icons']  # their ids already exist in BASE
 MOST_FILES, LARGEST = 18_000, 18 * 2 ** 20  # Cloudflare Pages stops at 20,000 files and 25 MiB
 

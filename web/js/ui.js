@@ -205,10 +205,12 @@ export class Stage {
     }
   }
 
-  #movie({ frame, width, height }) {
+  #movie({ frame, width, height, caption }) {
     if (!frame) return;
     const [w, h] = [width * SX, height * SY];
     this.ctx.drawImage(frame, (STAGE.width - w) / 2, (STAGE.height - h) / 2, w, h);
+    const { texts } = this.game;
+    if (caption && !texts.original()) this.pen.text(texts.text(caption), 20, 559, 760, 38, { size: 26, edge: '#000' });
   }
 
   #event({ x, y, large, picture, next, mix, alpha }) {

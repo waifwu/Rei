@@ -9,9 +9,9 @@ const BACK = 3; // seconds after which `previous` begins the same tune again
 
 /** Every tune, in the order of the list. ui:music.<tune> is its name. */
 export const TUNES = [
-  'eva_op_sound', 'ds_zend', 'bgm15', 'bgm12', 'bgm6', 'bgm3', 'bgm13', 'bgm0', 'bgm10',
-  'bgm5', 'bgm14', 'bgm9', 'bgm16', 'bgm7', 'bgm8', 'bgm1', 'bgm2', 'bgm11',
-  'bgm4', 'bgm17', 'ds_quiz_bgm_title', 'ds_quiz_bgm_select', 'ds_quiz_bgm_squventure', 'ds_quiz_bgm_squventure2', 'ds_quiz_bgm_result',
+  'eva_op_sound', 'ds_zend', 'dc_op_sound', 'bgm15', 'bgm12', 'bgm6', 'bgm3', 'bgm13', 'bgm0',
+  'bgm10', 'bgm5', 'bgm14', 'bgm9', 'bgm16', 'bgm7', 'bgm8', 'bgm1', 'bgm2',
+  'bgm11', 'bgm4', 'bgm17', 'ds_quiz_bgm_title', 'ds_quiz_bgm_select', 'ds_quiz_bgm_squventure', 'ds_quiz_bgm_squventure2', 'ds_quiz_bgm_result',
 ];
 
 export class Player {

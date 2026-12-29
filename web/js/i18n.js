@@ -54,6 +54,9 @@ export async function start(saved, preferred = navigator.languages) {
 
 export const language = () => state.language;
 
+/** Is the game in its first language, the one some of its films have writing in? */
+export const original = () => state.language === languages[0];
+
 /** The language whose pictures the game shows: a translation with a `rest` has none of its own. */
 export const pictures = () => state.language.rest ?? state.language.id;
 

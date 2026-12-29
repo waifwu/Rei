@@ -34,6 +34,7 @@ const SHOPS = ['hand', 'game', 'matk', 'tsut', 'anim', 'sphi', 'dinr', 'event', 
 const GIRLS = ['rei', 'asuka'];
 const FILES = { aya: 'rei', asuka: 'asuka', title: 'title', battle: 'battle' };
 const WORLD = { rei: 'aya', asuka: 'asuka' };
+const OPENING = { ps2: 'eva_op', dc: 'dc_op', ds: 'ds_op' }; // the film each version begins with
 
 /** The size of the DS's cut-ins, in PS2 units: like the pictures they stand for. */
 export const CUT_IN = { width: 328, height: 245 };
@@ -1133,7 +1134,7 @@ export class Engine {
   /** 0 the makers' marks, 1 the opening, 2 to 4 the title and, on the PS2, a menu for each girl. */
   *op7b(part, seconds) {
     if (part < 2) {
-      yield* this.#watch(part === 0 ? 'ci' : this.options.opening === 'ds' ? 'ds_op' : 'eva_op');
+      yield* this.#watch(part === 0 ? 'ci' : OPENING[this.options.opening]);
       return;
     }
     const screen = yield* this.#open('title', { seconds });

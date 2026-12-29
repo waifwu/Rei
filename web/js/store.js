@@ -15,7 +15,7 @@ export const OPTIONS = {
   script: ['ps2', 'ds'],
   playerVoice: [true, false],
   voices: ['ps2', 'pc'],
-  opening: ['ps2', 'ds'],
+  opening: ['ps2', 'dc', 'ds'],
   battle: ['ps2', 'ds'],
   movies: [true, false],
   cap: [500, 999],

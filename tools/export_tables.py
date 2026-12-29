@@ -375,7 +375,9 @@ def album(strings, groups, maps):
     return out
 
 
-MOVIES = {'eva_op': 'オープニング（PS2版）', 'ds_op': 'オープニング（DS版）', 'staff': 'スタッフロール（PS2版）'}  # no script plays the last one
+# No script plays the last two.
+MOVIES = {'eva_op': 'オープニング（PS2版）', 'dc_op': 'オープニング（ドリームキャスト版）', 'ds_op': 'オープニング（DS版）',
+          'dc_promo': 'プロモーションムービー（ドリームキャスト版）', 'staff': 'スタッフロール（PS2版）'}
 
 
 # --- word lessons and messages --------------------------------------------------------

@@ -1,7 +1,7 @@
 """The scenes that only the PC version has, written in the PS2 script language. Its endings are in pc_endings.py.
 
-The Japanese is what the voices say, not a translation of the Russian text. Lines the PC version
-leaves without a voice are marked `unvoiced`, and their wording is ours.
+The Japanese is the text of the Dreamcast version of 2002, which has these scenes too. Where it splits a line around
+a name or an amount, the parts are joined here. Lines without a recording are marked `unvoiced`.
 Rei's lines are on the PS2 disc, unused, so they play from there. The protagonist's are PC-only.
 """
 
@@ -38,6 +38,10 @@ def player(text, voice=None):
     return ([(0x1c, f'pc_{voice}')] if voice else []) + [(0x0a, f'\\1「{text}」'), (0x0b,)]
 
 
+def thought(text, voice):
+    return [(0x1c, f'pc_{voice}'), (0x0a, f'\\1（{text}）'), (0x0b,)]
+
+
 def rei(text, face, voice=None):
     speak = [(0x1c, voice)] if voice else []  # a PS2 recording's name; the compiler looks up its number
     return [(0x14, 3, 3, face), *speak, (0x0a, f'綾波「{text}」'), (0x0b,), (0x16,)]
@@ -60,50 +64,50 @@ def result(morals, favour):
 # A string in the last place of a jump or choice is a label; ('label', name) marks one.
 E085 = [
     (0x4f, SEEN, 1), (0x12, 3, 20, 310), (0x09,),
-    *player('うん、何か喉が渇いたな', 'v085001'),
-    *player('レイ、何か冷たいものあるかい？', 'v085002'),
+    *player('ふう。なんか喉が渇いたな…', 'v085001'),
+    *player('レイ、なにか冷たい物あるかい？', 'v085002'),
     *rei('…冷蔵庫', CALM, 'v085003'),
     *player('勝手にもらうよ', 'v085004'),
     (0x1b, SE_FRIDGE, 0),
-    *rei('あっ…', STARTLED, 'v085005'),
+    *rei('…あっ', STARTLED, 'v085005'),
     (0x22, 128, 200), (0x23, 0, 'ac030'),
-    *player('こ、これは…', 'v085006'),
+    *player('こっ、これは…', 'v085006'),
     (0x3c,), (0x3b, 125, 140),
-    (0x3d, 0, '叱る', 'scold'), (0x3d, 1, '理解を示す', 'understand'), (0x3d, 2, '飲む', 'drink'),
+    (0x3d, 0, '叱る', 'scold'), (0x3d, 1, '理解を示す', 'understand'), (0x3d, 2, '飲み干す', 'drink'),
     (0x3e, -1, -1),
 
     ('label', 'scold'),
     (0x1b, SE_SLAP, 0),
-    *narrate('ゴツンッ！'),  # unvoiced
-    *rei('痛い…', HURT, 'v085007'),
-    *player('ほら、中学生が酒なんて飲んでいいと思ってるのか！？', 'v085008'),
+    *narrate('ポカッ'),  # unvoiced
+    *rei('…痛い', HURT, 'v085007'),
+    *player('コラッ！中学生が酒なんて飲んでいいと思ってるのかっ！！', 'v085008'),
     *rei('…思ってる', CALM, 'v085009'),
-    *player('な、なに！？もう一度言ってみろ！', 'v085010'),
-    *rei('…何でもない', CALM, 'v085011'),
-    *player('なに！？', 'v085012'),
-    *rei('…ごめんなさい', TONGUE, 'v085013'),
+    *player('なっ、何ィ！？もう一度言ってみろ！！', 'v085010'),
+    *rei('…なんでもない', CALM, 'v085011'),
+    *player('なにぃ？', 'v085012'),
+    *rei('・・・ゴ、メ、ン、ナ、サ、イ！', TONGUE, 'v085013'),
     *result(morals=1, favour=-1),
 
     ('label', 'understand'),
-    *player('まあ、レイも思春期だしな…', 'v085014'),
+    *player('…まぁ、レイも思春期だしな', 'v085014'),
     *rei('…', HURT),  # unvoiced
-    *player('酒がいいとは言えないけど、まあ、いろいろなことに興味を持つのはいいことだ', 'v085016'),
-    *player('特にレイの場合はね', 'v085017'),
-    *rei('…三尉', STARTLED, 'v085018'),
+    *player('酒が良いとは言えないけど、まあ、色々な事に興味を持つのは良い事だ', 'v085016'),
+    *player('特にレイの場合は、ね', 'v085017'),
+    *rei('…\\1三尉', STARTLED, 'v085018'),
     *player('ん？', 'v085019'),
     *rei('…意外と話せる', SMIRK, 'v085020'),
     *result(morals=-1, favour=1),
 
     ('label', 'drink'),
-    *player('レイ、気が利くじゃないか。ビールを用意しておくなんて', 'v085021'),
+    *player('レイ、気がきくじゃないか。ビールを用意しておくなんて！', 'v085021'),
     *rei('えっ…', STARTLED, 'v085022'),
-    *player('それじゃあ、遠慮なく', 'v085023'),
+    *player('それじゃ、遠慮なく…', 'v085023'),
     (0x25,), (0x1b, SE_GULP, 0),
-    *narrate('ゴクッ、ゴクッ、ゴクッ…'),  # unvoiced
-    *narrate('あっという間に缶を飲み干した。'),  # unvoiced
-    *player('ああ～っ！', 'v085024'),
-    *rei('それ、私の…', HURT, 'v085025'),
-    *player('おっ、なんだ、まさかレイのだったのか？', 'v085026'),
+    *narrate('ゴッゴッゴッ…'),  # unvoiced
+    *narrate('ぼくは一気にビールを飲み干した。'),  # unvoiced
+    *player('フゥ…', 'v085024'),
+    *rei('それ、わたしの…', HURT, 'v085025'),
+    *player('ん？なんだ、まさかレイのだったのか？', 'v085026'),
     *rei('…', CALM),  # unvoiced
     *result(morals=-1, favour=-1),
 ]
@@ -113,33 +117,33 @@ E013 = [
     (0x45, 'ROOM', 1, 1), (0x12, 3, 20, 310), (0x09,),
     *player('今日の学校はどうだった？', 'v013001'),
     *rei('弐号機パイロットが来たわ', CALM, 'v013002'),
-    *player('ああ、アスカ君も転入してきたんだ。友達になれるといいね', 'v013003'),
+    *player('ああ、アスカくんも転入してきたんだ。友達になれるといいね', 'v013003'),
     *rei('同じようなこと言ってた', CALM, 'v013004'),
-    *player('アスカ君が？', 'v013005'),
-    *rei('その方が、都合がいいって', CALM, 'v013006'),
+    *player('アスカくんが？', 'v013005'),
+    *rei('その方が都合が良いって', CALM, 'v013006'),
     (0x0c,), (0x18, 40, 0), (0x00,),
 ]
 
 # The shop window: Rei stops in front of something she wants.
 E076 = [
     (0x12, 3, 20, 310), (0x0d, 'h004'), (0x17, 40), (0x1b, SE_CROWD, 1), (0x09,),
-    *player('あれ、いつの間にかレイがいない。隣を歩いていたはずなのに', 'v076001'),
-    *narrate('振り返ると、レイは店のショーウインドウをじっと見つめていた。'),  # unvoiced
+    *thought('あれ？いつの間にかレイがいない。隣を歩いていたはずなのに…', 'v076001'),
+    *narrate('ぼくが振り返ると、レイは通りにある店のウインドウをのぞき込んでいた。'),  # unvoiced
     *player('レイ、どうしたんだい？', 'v076002'),
     *rei('あれ…', SHY, 'v076003'),
     (0xa1, 1),
-    *narrate('レイが指さしたのは、ショーウインドウの中の\\iだった。'),  # unvoiced, two PC lines
+    *narrate('レイは窓の中に飾られている品物を指差した。それは\\iだった…。'),  # unvoiced, two lines in the original
     *player('気に入ったの？', 'v076004'),
     *rei('…', SHY),  # unvoiced
-    *narrate('レイはうなずいて、真剣な目で僕を見た。'),  # unvoiced
-    *player('（これは、おねだりされているんだろうか？）', 'v076006'),
-    (0x3c,), (0x3b, 455, 200),
-    (0x3d, 0, '買ってあげる', 'buy'), (0x3d, 1, '甘やかさない', 'refuse'),
+    *narrate('レイはうなずくと真剣な眼差しでぼくをじっと見つめてる。'),  # unvoiced
+    *thought('…これは、おねだりされているんだろうか？', 'v076006'),
+    (0x3c,), (0x3b, 455, 20),  # above the box with the item
+    (0x3d, 0, 'お願いにはさからえない', 'buy'), (0x3d, 1, '甘やかしは厳禁', 'refuse'),
     (0x3e, -1, -1),
 
     ('label', 'buy'),
-    *player('よし、買ってあげよう', 'v076007'),
-    *rei('…本当？', SHY, 'v076008'),
+    *player('…よし。買ってあげよう', 'v076007'),
+    *rei('ほんと？', SHY, 'v076008'),
     *player('ほんとさ', 'v076009'),
     (0xa2, 0), (0x4b, 0, 0, 0, 'poor'),
     # Item 77 is the swimsuit, which she only wears at the sea; the PC version leaves it out here too.
@@ -147,41 +151,41 @@ E076 = [
 
     (0x4f, WISH, 1),
     (0x7a, 16), (0x78, 16), (0x77, 16), (0x39, 1), (0xa1, 0),
-    *narrate('僕たちは店に入り、レイは服のサイズを合わせた。', 'v076010'),
-    *narrate('出来上がった服をうれしそうに受け取ると、うちに帰り着くまで、ずっと抱きしめたままでいた。'),
+    *narrate('（僕達は店に入り、レイは服のサイズを合わせた。）', 'v076010'),
+    *narrate('（出来上がった服をレイは嬉しそうに受け取ると、家に帰りつくまでずっと抱きしめたままでいた。）'),
     (0x04, 'home'),
 
     ('label', 'thing'),
     (0x4f, WISH, 2),
-    *narrate('僕は店に入り、目当てのものを買って、レイに手渡した。', 'pc_v076017'),
+    *narrate('（ぼくは店に入り、目当ての物を買ってレイに手渡した）', 'pc_v076017'),
     (0x7a, 16), (0x78, 16), (0x77, 16), (0x39, 1), (0xa1, 0),
-    *rei('…うれしい', SMIRK, 'v076018'),
+    *rei('嬉しい…', SMIRK, 'v076018'),
     *player('よっぽど欲しかったんだな', 'v076019'),
-    *rei('あの…', SMIRK, 'v076020'),
+    *rei('あの', SMIRK, 'v076020'),
     *player('なんだい？', 'v076021'),
-    *rei('開けても…いい？', SMIRK, 'v076022'),
-    *player('ここで？うちまで待てないのかい？', 'v076023'),
-    *rei('…じゃあ、早く帰りましょ', SHY, 'v076024'),
-    *narrate('レイは僕の手を取って、引っぱるように歩き出した。'),  # unvoiced
+    *rei('開けても良い？', SMIRK, 'v076022'),
+    *player('ここで？　家まで待てないのかい？', 'v076023'),
+    *rei('じゃあ、早く帰りましょ', SHY, 'v076024'),
+    *narrate('そう言うと、レイはぼくの手をひいて歩き出した。'),  # unvoiced
     (0x04, 'home'),
 
     ('label', 'poor'),
     (0x4f, WISH, 3),
-    *narrate('\\iの値段は\\4円…。僕の財布には、\\3円しか入っていない。'),  # unvoiced, two PC lines
-    *player('買ってあげたいんだけど、今手持ちのお金が少ないんだ', 'v076029'),
+    *narrate('\\iの値段は\\4円…今財布には…\\3円しかない。'),  # unvoiced, two lines in the original
+    *player('ごめん。買ってあげたいんだけど、今手持ちのお金が少ないんだ', 'v076029'),
     *rei('…別にいいの', CALM, 'v076030'),
-    *player('本当に？', 'v076031'),
+    *player('ほんとに？', 'v076031'),
     *rei('…ええ', CALM, 'v076032'),
     (0xa1, 0),
     # unvoiced
-    *narrate('そうは言っても、レイはやっぱり欲しかったようだ。帰り道、彼女はひと言も口をきかなかった。'),
+    *narrate('そうは言ったものの、やはり欲しかったんだろう。帰り道、レイはいつにもまして言葉少なだった。'),
     (0x04, 'home'),
 
     ('label', 'refuse'),
     (0x4f, WISH, 4),
-    *player('まあ、頑張ってお小遣いをためるんだね', 'v076038'),
+    *player('まあ、がんばっておこづかいをためるんだね', 'v076038'),
     *rei('別にいいの。見てただけ', CALM, 'v076039'),
-    *player('それじゃ、帰ろうか', 'v076040'),
+    *player('それじゃあ、帰ろうか', 'v076040'),
     *rei('…', DOWN),  # unvoiced
     (0xa1, 0),
 
@@ -200,14 +204,14 @@ E076_HOME = [
     (0x55, 0), (0x4c, 16, 0, 0, 'end'),  # she already has it on
     (0x09,),
     *player('それじゃあ、来週のスケジュールを…レイ？', 'v076011'),
-    *rei('…待って', SHY, 'v076012'),
+    *rei('待って', SHY, 'v076012'),
     *player('なんだい？', 'v076013'),
     *rei('ちょっと待ってて', SHY, 'v076014'),
-    *narrate('そう言うと、レイは足早に部屋の奥へ入っていった。'),  # unvoiced
-    *narrate('…数分後。'),  # unvoiced
+    *narrate('そう言うとレイは、部屋の奥に足早に駆けて行った。'),  # unvoiced
+    *narrate('…数分して。'),  # unvoiced
     (0x05, 'wear:0'),
     *rei('お待たせ', SHY, 'v076015'),
-    *rei('一番に見てもらいたかったの…', SHY, 'v076016'),
+    *rei('一番に見てもらいたかったの', SHY, 'v076016'),
     # The PS2 has something to say about each outfit; the PC version goes on to the same lines.
     *[line for item in WEARABLE for line in
       [(0x4b, 16, 1, item, f'not {item}'), (0x05, f'wear:{item}'), (0x04, 'worn'), ('label', f'not {item}')]],
@@ -216,10 +220,10 @@ E076_HOME = [
     ('label', 'thing'),
     (0x09,),
     *player('それじゃあ、来週のスケジュールを…レイ？', 'v076011'),
-    *narrate('家に帰るなり、レイは\\iの包みを開けはじめていた。'),  # unvoiced
+    *narrate('レイは帰るなり話も聞かず、夢中で\\iの包みを開けにかかっている。'),  # unvoiced
     *player('レイ、聞いてる？', 'v076025'),
-    *rei('三尉…', SHY, 'v076026'),
-    *player('ん、なに？', 'v076027'),
+    *rei('\\1三尉…', SHY, 'v076026'),
+    *player('な、なに？', 'v076027'),
     *rei('ありがとう…。私、大切にするわ…', SMIRK, 'v076028'),
     (0x04, 'end'),
 
@@ -228,9 +232,9 @@ E076_HOME = [
     *player('それじゃあ、来週のスケジュールを…レイ？', 'v076011'),
     *rei('…', DOWN),  # unvoiced
     *player('聞いてる？', 'v076034'),
-    *rei('あっ、はい', CALM, 'v076035'),
-    *player('何考えてたの？', 'v076036'),
-    *rei('別に…別に何も考えてない…', DOWN, 'v076037'),
+    *rei('あ、はい', CALM, 'v076035'),
+    *player('何、考えてたの', 'v076036'),
+    *rei('別に…。別に何も考えてない…', DOWN, 'v076037'),
     (0x04, 'end'),
 
     ('label', 'refused'),
@@ -252,22 +256,22 @@ A002 = [
 
     ('label', 'hikari'),
     (0x4f, ASKED_AFTER, 1),
-    *pupil('ヒカリ', '綾波さん、ケガの方は大丈夫？', 'fh003', 'v311056'),
-    *pupil('綾波', '大丈夫だから、気にしないで', REI_HURT, 'v311057'),
-    *pupil('ヒカリ', 'ならいいんだけど、不自由なことがあったら言ってね', 'fh003', 'v311058'),
-    *pupil('ヒカリ', '鈴原もこき使っていいから', 'fh004', 'v311059'),
-    *pupil('トウジ', 'なんでワシやねん！', 'ff002', 'v311060'),
+    *pupil('ヒカリ', '綾波さん、けがの方はだいじょうぶ？', 'fh003', 'v311056'),
+    *pupil('綾波', 'だいじょうぶだから…気にしないで', REI_HURT, 'v311057'),
+    *pupil('ヒカリ', 'ならいいんだけど…不自由な事があったら言ってね', 'fh003', 'v311058'),
+    *pupil('ヒカリ', 'スズハラもこき使ってもいいから', 'fh004', 'v311059'),
+    *pupil('トウジ', 'なんでワシやねん！？', 'ff002', 'v311060'),
     (0x16,), (0x00,),
 
     ('label', 'shinji'),
     (0x50, 0, SHINJI_AT_SCHOOL), (0x4b, 0, 1, 1, 'nobody'),
     (0x4f, ASKED_AFTER, 1),
-    *pupil('シンジ', '綾波、大丈夫？', 'fb011', 'v311061'),
-    *pupil('綾波', '何が？', REI_HURT, 'v311062'),
-    *pupil('シンジ', 'あっ、何がって、そのケガのことに決まってるじゃないか', 'fb011', 'v311063'),
-    *pupil('シンジ', '本当に、何か困ったことがあったら声をかけてよ', 'fb010', 'v311064'),
+    *pupil('シンジ', '綾波、だいじょうぶ？', 'fb011', 'v311061'),
+    *pupil('綾波', 'なにが？', REI_HURT, 'v311062'),
+    *pupil('シンジ', 'なにがって、そのけがの事に決まってるじゃないか', 'fb011', 'v311063'),
+    *pupil('シンジ', '何か困った事があったら声をかけてよ', 'fb010', 'v311064'),
     *pupil('綾波', '気にしないで。慣れてるもの', REI_HURT, 'v311065'),
-    *pupil('シンジ', '気にしないでって言われても、そんなわけにもいかないよ', 'fb003', 'v311066'),
+    *pupil('シンジ', '気にしないでって言われても…そんな訳にもいかないよ', 'fb003', 'v311066'),
     *pupil('綾波', '…', REI_HURT),  # unvoiced
     ('label', 'nobody'), (0x16,), (0x00,),
 ]

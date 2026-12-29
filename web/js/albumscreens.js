@@ -197,10 +197,12 @@ const album = {
 
 // --- Videos -------------------------------------------------------------------------------------
 
-/** The openings and what runs after an ending. The staff roll of the game has two songs. */
+/** The openings, a promotional film, and what runs after an ending. The staff roll of the game has two songs. */
 const FILMS = [
   { movie: 'eva_op', label: 'album:eva_op', picture: 'still_eva_op' },
+  { movie: 'dc_op', label: 'album:dc_op', picture: 'still_dc_op' },
   { movie: 'ds_op', label: 'album:ds_op', picture: 'still_ds_op' },
+  { movie: 'dc_promo', label: 'album:dc_promo', picture: 'still_dc_promo' },
   { girl: 'rei', script: 'staffroll', theme: 'classic', label: 'ui:videos.classic', picture: 'staff05' },
   { girl: 'rei', script: 'staffroll', theme: 'refrain', label: 'ui:videos.refrain', picture: 'staff17' },
   { movie: 'staff', label: 'ui:videos.staff', picture: 'still_staff' },

@@ -318,7 +318,7 @@ def tables(groups, strings, quiz_text, assets):
                 seen(entry['picture'], 'album')
         names = [entry['picture'] for entry in entries if entry['picture']]
         expect(len(set(names)) == len(names), f'album {section}: a picture appears twice')
-    expect([len(album[k]) for k in ('rei_endings', 'asuka_endings', 'rei', 'asuka', 'extras')] == [40, 28, 78, 71, 18], 'album sizes')
+    expect([len(album[k]) for k in ('rei_endings', 'asuka_endings', 'rei', 'asuka', 'extras')] == [40, 28, 78, 71, 20], 'album sizes')
     ends = [entry['script'] for k in ('rei_endings', 'asuka_endings') for entry in album[k]]
     expect(sorted(ends) == sorted(endings['rei']['scripts'] + endings['asuka']['scripts']), 'album: an ending is missing or double')
 

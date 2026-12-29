@@ -13,6 +13,7 @@ The game can be read in English, Japanese or Spanish. The voices are Japanese. T
 | Version | What this edition takes from it |
 |---|---|
 | PC, 2001 | The 800 × 600 screens and sharper pictures, a voice for the protagonist on Rei's route, 14 job endings the PlayStation 2 version left out, and abilities that go up to 999 if you turn that on |
+| Dreamcast, 2002 | The original wording of the scenes and endings that only the PC and Dreamcast versions have, one more opening with its own song, and a promotional film of Rei |
 | PlayStation 2, 2003 | The script and the rules, the whole of Asuka's route, nine more endings for Rei, 63 movies, 7,486 voice recordings and the eight shops in town |
 | Nintendo DS, 2008 | A quiz with 630 questions, one more ending for each girl, two costumes, and its own wording, opening and battle view, which you can choose in Options |
 
@@ -65,10 +66,10 @@ Saved games stay in the browser or the app you play in. To move them, export the
 
 ## Build it
 
-You need the three original games, Python 3 with Pillow, NumPy and OpenCV, FFmpeg, and Node.js.
+You need the original games for PC, PlayStation 2, Nintendo DS and Dreamcast, Python 3 with Pillow, NumPy and OpenCV, FFmpeg, and Node.js.
 
 1. Put the originals in `sources/`: the PC version's installer `arik.exe`, the PlayStation 2 disc and the Nintendo DS cartridge.
-2. Convert their pictures, sound and movies with `tools/extract_ps2.py`, `tools/extract_pc.py` and `tools/extract_nds.py`. The comment at the top of each tool says what it expects and what has to run before it.
+2. Convert their pictures, sound and movies with `tools/extract_ps2.py`, `tools/extract_pc.py`, `tools/extract_nds.py` and `tools/extract_dc.py`. The comment at the top of each tool says what it expects and what has to run before it.
 3. Build the site into `dist/` and serve it:
 
 ```sh
