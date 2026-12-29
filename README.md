@@ -1,6 +1,6 @@
 # Ayanami Raising Project: Master Edition
 
-An unofficial fan edition of *Neon Genesis Evangelion: Ayanami Raising Project with Asuka Supplementing Project*. It joins the PC, PlayStation 2 and Nintendo DS versions into one game that runs in a browser, or as an app on Windows, Mac and Android.
+An unofficial fan edition of *Neon Genesis Evangelion: Ayanami Raising Project with Asuka Supplementing Project*. It joins the PC, Dreamcast, PlayStation 2 and Nintendo DS versions into one game that runs in a browser, or as an app on Windows, Mac and Android.
 
 You are a second lieutenant at NERV, put in charge of Rei Ayanami or Asuka Langley Soryu. You plan her week, spend your Sundays with her, and see who she becomes.
 
