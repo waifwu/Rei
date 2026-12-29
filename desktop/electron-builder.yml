@@ -63,6 +63,7 @@ nsis:
   artifactName: AyanamiRaisingProject-Setup.${ext}
   shortcutName: Ayanami Raising Project
   deleteAppDataOnUninstall: false     # the saves stay
+  include: scripts/installer.nsh      # lets it install under Wine and Proton (Steam Deck) too
 
 # Where the app looks for a newer version of itself: the releases of the project's repository. Packing
 # writes this beside the app (app-update.yml) and makes latest.yml, which goes up with each release.
