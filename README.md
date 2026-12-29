@@ -27,9 +27,9 @@ The apps hold the whole game and play without a connection. They say when a new 
 
 | System | Download | Needs |
 |---|---|---|
-| Windows | [AyanamiRaisingProject-Setup.exe](https://github.com/waifwu/Rei/releases/latest/download/AyanamiRaisingProject-Setup.exe), about 495 MB | Windows 10 or later |
-| Mac | [AyanamiRaisingProject.dmg](https://github.com/waifwu/Rei/releases/latest/download/AyanamiRaisingProject.dmg), about 505 MB | Apple silicon, macOS 13 or later |
-| Android | [AyanamiRaisingProject.apk](https://github.com/waifwu/Rei/releases/latest/download/AyanamiRaisingProject.apk), about 395 MB | Android 8 or later |
+| Windows | [AyanamiRaisingProject-Setup.exe](https://github.com/waifwu/Rei/releases/latest/download/AyanamiRaisingProject-Setup.exe), about 520 MB | Windows 10 or later |
+| Mac | [AyanamiRaisingProject.dmg](https://github.com/waifwu/Rei/releases/latest/download/AyanamiRaisingProject.dmg), about 530 MB | Apple silicon, macOS 13 or later |
+| Android | [AyanamiRaisingProject.apk](https://github.com/waifwu/Rei/releases/latest/download/AyanamiRaisingProject.apk), about 420 MB | Android 8 or later |
 
 The desktop apps are not signed with a publisher's certificate. On Windows, choose **More info**, then **Run anyway**. On a Mac, try to open the app, close the warning, then choose **Open Anyway** in **System Settings** under **Privacy & Security**.
 
